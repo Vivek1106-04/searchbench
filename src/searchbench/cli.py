@@ -32,6 +32,7 @@ from searchbench.vendors.base import SearchVendor
 from searchbench.vendors.exa import ExaVendor
 from searchbench.vendors.firecrawl import FirecrawlVendor
 from searchbench.vendors.tavily import TavilyVendor
+from searchbench.vendors.tinyfish import TinyFishVendor
 
 VendorFactory = Callable[[httpx.AsyncClient, str, int], SearchVendor]
 
@@ -39,6 +40,7 @@ VENDORS: dict[str, VendorFactory] = {
     "tavily": TavilyVendor,
     "exa": ExaVendor,
     "firecrawl": FirecrawlVendor,
+    "tinyfish": TinyFishVendor,
 }
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)

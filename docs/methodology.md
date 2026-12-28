@@ -54,6 +54,9 @@ results, and result text cut to 2,000 characters after whitespace is
 collapsed. Each vendor runs in its default mode unless that mode returns no
 text. Exa returns no text by default, so it is asked for query-relevant
 highlights, the closest match to the snippets other vendors return by default.
+TinyFish (opt-in, not in the published snapshots) has no result-count
+parameter: one call returns up to 10 results and the adapter keeps the first
+five, so its request differs from the others in that one respect.
 The per-vendor choices, doc links and prices are in `docs/vendors.md`.
 
 Calls are paced per vendor with a concurrency limit and a minimum gap between

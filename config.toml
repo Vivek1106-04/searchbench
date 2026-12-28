@@ -24,6 +24,12 @@ requests_per_second = 2.0
 concurrency = 2
 requests_per_second = 0.15
 
+# Opt-in: uncomment to add TinyFish (needs TINYFISH_API_KEY). Pacing is
+# conservative; adjust it to your account.
+# [vendors.tinyfish]
+# concurrency = 2
+# requests_per_second = 0.4
+
 [judge]
 # Both ids confirmed callable on Vertex AI, location "global", 2026-11-19.
 # The primary is a thinking model: seeded reruns keep the verdict but can

@@ -96,3 +96,27 @@ that vendors are compared at what an agent would actually pay.
   task, so Firecrawl can rank the right page first and still give the judge
   too little text to quote. This is a cost of judging default output and is
   listed as a threat to validity.
+
+## TinyFish (opt-in)
+
+- Docs read 2026-12-27:
+  - https://docs.tinyfish.ai/tinysearch/api/search
+  - https://www.tinyfish.ai/pricing
+- Endpoint: `GET https://api.search.tinyfish.ai`, header `X-API-Key: <TINYFISH_API_KEY>`.
+- Request: `?query=...` only. Everything else is left at its default: no
+  `location` or `language` (US / English), web results, no `fetch`.
+- Mode choice: the default returns a `snippet` per result, which is content, so
+  no page fetch is requested. The API has no result-count parameter; one call
+  returns up to 10 results and the adapter keeps the first k. This is the one
+  request parameter that differs from the other vendors.
+- Cost: 0.005 USD per call, the per-search list price on tinyfish.ai/pricing
+  (read 2026-12-27). Plan details are on that page.
+- Not in the default `config.toml`: uncomment `[vendors.tinyfish]` to include it.
+- Errors: as for the other vendors, 408, 429, 5xx and timeouts are retried;
+  other 4xx (400 invalid input, 401 bad key) are not. A 200 without a
+  `results` list is recorded as an error, not as zero results.
+- Smoke run 2026-12-27 (5 tasks, TinyFish only, 0 errors): every call returned
+  10 results, cut to 5. Snippets were 41 to 198 characters, so like Firecrawl
+  the judge gets short text to quote, well under the 2,000-character cut.
+  Latency was 1.2 to 1.8 seconds. The top result for the PostgreSQL port task
+  was the postgresql.org connections page with "5432 by default" in its snippet.
